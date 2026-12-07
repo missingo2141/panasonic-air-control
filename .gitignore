@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+build/
+dist/
+*.spec
+.env
+.env.*
+settings.json
+*.log
+*.previous
+*.incoming
