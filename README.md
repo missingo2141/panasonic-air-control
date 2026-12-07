@@ -14,8 +14,8 @@ a desktop shortcut. Python is bundled; end users do not install Python.
 The portable **Panasonic-Air-Control.exe** is also available: keep it in a folder
 your Windows user can write to, then double-click it.
 
-This source package does not yet contain a Windows executable. A Windows build
-is required. The GitHub Actions workflow performs the build automatically.
+The repository contains source code. Installable Windows builds are produced by
+the GitHub Actions workflow and published under Releases after the checks pass.
 
 ## In-app updates
 
@@ -45,23 +45,16 @@ No Panasonic credentials, tokens or personal settings belong in this repository.
 Only one copy of version 4+ runs at a time on Windows. Before using the new app,
 close older script versions too.
 
-## Create the GitHub repository
-
-The intended name is `panasonic-air-control`, public. Upload all files in this
-folder, including `.github/workflows/windows-release.yml`, to its `main` branch.
-Do not upload `.venv`, user settings, logs, build output or secrets.
-
-When GitHub is connected, the agent can create the repository and publish these
-files for you. The ZIP is a source checkpoint until that connection is available.
-
 ## Build and publish
 
 Every push to `main` builds and tests on a Windows GitHub-hosted runner. You can
 also open **Actions → Build Windows app → Run workflow**. A successful run has
 an artifact named **Panasonic-Air-Control-Windows**, with the application,
-installer and application checksum. These review builds do not publish updates.
+installer and application checksum. Review builds do not publish updates unless **Publish the stable version** is
+selected for a manual workflow run.
 
-To publish the first stable version, push tag **v4.0.0** after checking the build.
+To publish a stable version, run the workflow with **Publish the stable version**
+selected, or push tag **v4.0.0** after checking the build.
 The workflow verifies the tag matches `version.py`, runs tests, builds the exe
 and installer, creates a draft release, uploads all assets, then publishes it.
 Drafts are not offered by the updater. If a release job fails, inspect and fix the
